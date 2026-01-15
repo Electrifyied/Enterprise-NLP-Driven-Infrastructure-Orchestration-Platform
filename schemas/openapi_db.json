@@ -1,0 +1,26 @@
+[
+  {
+    "description": "Retrieve all machines from DocumentDB",
+    "inputSchema": {
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "get_machines"
+  },
+  {
+    "description": "Filter machines by status",
+    "inputSchema": {
+      "properties": {
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    },
+    "name": "filter_machines"
+  }
+]

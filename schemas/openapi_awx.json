@@ -1,0 +1,253 @@
+[
+  {
+    "description": "Get all job templates from AWX",
+    "inputSchema": {
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "get_job_templates"
+  },
+  {
+    "description": "Get detailed information about a specific job template",
+    "inputSchema": {
+      "properties": {
+        "template_id": {
+          "description": "The ID of the job template",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "template_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_job_template_details"
+  },
+  {
+    "description": "Update a job template with new configuration",
+    "inputSchema": {
+      "properties": {
+        "template_id": {
+          "description": "The ID of the job template to update",
+          "type": "integer"
+        },
+        "update_data": {
+          "description": "The data to update in the job template",
+          "type": "object"
+        }
+      },
+      "required": [
+        "template_id",
+        "update_data"
+      ],
+      "type": "object"
+    },
+    "name": "update_job_template"
+  },
+  {
+    "description": "Find a host ID by its IP address",
+    "inputSchema": {
+      "properties": {
+        "host_ip": {
+          "description": "The IP address of the host",
+          "type": "string"
+        }
+      },
+      "required": [
+        "host_ip"
+      ],
+      "type": "object"
+    },
+    "name": "get_host_id_by_ip"
+  },
+  {
+    "description": "Get inventory ID by name",
+    "inputSchema": {
+      "properties": {
+        "inventory_name": {
+          "description": "The name of the inventory",
+          "type": "string"
+        }
+      },
+      "required": [
+        "inventory_name"
+      ],
+      "type": "object"
+    },
+    "name": "get_inventory_id_by_name"
+  },
+  {
+    "description": "Create a new group in AWX",
+    "inputSchema": {
+      "properties": {
+        "description": {
+          "description": "Description of the group",
+          "type": "string"
+        },
+        "inventory_id": {
+          "description": "The inventory ID where the group will be created",
+          "type": "integer"
+        },
+        "name": {
+          "description": "The name of the group",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "inventory_id"
+      ],
+      "type": "object"
+    },
+    "name": "create_group"
+  },
+  {
+    "description": "Add hosts to a group",
+    "inputSchema": {
+      "properties": {
+        "group_id": {
+          "description": "The ID of the group",
+          "type": "integer"
+        },
+        "host_ids": {
+          "description": "List of host IDs to add to the group",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "group_id",
+        "host_ids"
+      ],
+      "type": "object"
+    },
+    "name": "add_hosts_to_group"
+  },
+  {
+    "description": "Delete a group in AWX",
+    "inputSchema": {
+      "properties": {
+        "group_id": {
+          "description": "The ID of the group to delete",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "group_id"
+      ],
+      "type": "object"
+    },
+    "name": "delete_group"
+  },
+  {
+    "description": "Launch a job template",
+    "inputSchema": {
+      "properties": {
+        "extra_vars": {
+          "description": "Additional variables to pass to the job",
+          "type": "object"
+        },
+        "limit": {
+          "description": "Limit the job to specific hosts or groups",
+          "type": "string"
+        },
+        "template_id": {
+          "description": "The ID of the job template to launch",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "template_id"
+      ],
+      "type": "object"
+    },
+    "name": "launch_job_template"
+  },
+  {
+    "description": "Get the status of a job",
+    "inputSchema": {
+      "properties": {
+        "job_id": {
+          "description": "The ID of the job",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_job_status"
+  },
+  {
+    "description": "Get the output of a job",
+    "inputSchema": {
+      "properties": {
+        "job_id": {
+          "description": "The ID of the job",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_job_output"
+  },
+  {
+    "description": "Wait for a job to complete",
+    "inputSchema": {
+      "properties": {
+        "job_id": {
+          "description": "The ID of the job",
+          "type": "integer"
+        },
+        "poll_interval": {
+          "description": "Interval between status checks in seconds",
+          "type": "integer"
+        },
+        "timeout": {
+          "description": "Maximum time to wait in seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "job_id"
+      ],
+      "type": "object"
+    },
+    "name": "wait_for_job_completion"
+  },
+  {
+    "description": "Launch a job template and wait for it to complete",
+    "inputSchema": {
+      "properties": {
+        "extra_vars": {
+          "description": "Additional variables to pass to the job",
+          "type": "object"
+        },
+        "limit": {
+          "description": "Limit the job to specific hosts or groups",
+          "type": "string"
+        },
+        "template_id": {
+          "description": "The ID of the job template to launch",
+          "type": "integer"
+        },
+        "wait_timeout": {
+          "description": "Maximum time to wait for completion in seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "template_id"
+      ],
+      "type": "object"
+    },
+    "name": "launch_and_wait_job_template"
+  }
+]
